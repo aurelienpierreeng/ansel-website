@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-11-28T16:00:17Z",
+ "generated": "2026-11-28T18:06:05Z",
  "channel": "nightly",
  "repo": "aurelienpierreeng/ansel",
  "download_page": "https://ansel.photos/en/download/",
@@ -17,26 +17,26 @@
    "commit": "b3fe211938d0bc3a08aaef2692e8a157f2645d92"
   },
   "dmg-arm64": {
-   "name": "Ansel-0.0.0+5443.g06e94d5a53-arm64.dmg",
-   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-11/Ansel-0.0.0%2B5443.g06e94d5a53-arm64.dmg",
-   "size": 146941726,
-   "uploaded": "2026-11-27T19:26:41Z",
+   "name": "Ansel-0.0.0+5444.gb3fe211938-arm64.dmg",
+   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-11/Ansel-0.0.0%2B5444.gb3fe211938-arm64.dmg",
+   "size": 147006874,
+   "uploaded": "2026-11-28T18:05:27Z",
    "release": "nightly-2026-11",
-   "version": "0.0.0+5443.g06e94d5a53",
-   "commit_short": "06e94d5a53",
-   "sha256": "11d4b3c71fa48b69372ef992cab1c091fa60732e75a9804319ba4ae4c1d5f882",
-   "commit": "06e94d5a53d30a8f07cb42ae0702faa709bc68b2"
+   "version": "0.0.0+5444.gb3fe211938",
+   "commit_short": "b3fe211938",
+   "sha256": "3193bc065d515bde013a10a398e9a8efe111d78d988a6ebe2ebe0a074ea7d36f",
+   "commit": "b3fe211938d0bc3a08aaef2692e8a157f2645d92"
   },
   "dmg-i386": {
-   "name": "Ansel-0.0.0+5443.g06e94d5a53-i386.dmg",
-   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-11/Ansel-0.0.0%2B5443.g06e94d5a53-i386.dmg",
-   "size": 150159905,
-   "uploaded": "2026-11-27T19:26:47Z",
+   "name": "Ansel-0.0.0+5444.gb3fe211938-i386.dmg",
+   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-11/Ansel-0.0.0%2B5444.gb3fe211938-i386.dmg",
+   "size": 150162092,
+   "uploaded": "2026-11-28T18:05:36Z",
    "release": "nightly-2026-11",
-   "version": "0.0.0+5443.g06e94d5a53",
-   "commit_short": "06e94d5a53",
-   "sha256": "7a745c702cb630b5a55a3ce4fc37719f72532e4891dbcdc5ea9b9a02390ffae5",
-   "commit": "06e94d5a53d30a8f07cb42ae0702faa709bc68b2"
+   "version": "0.0.0+5444.gb3fe211938",
+   "commit_short": "b3fe211938",
+   "sha256": "b034eed2e8e23b1fa7999a2b3a280955ff6a3f0d39e62925e0081fb291986d10",
+   "commit": "b3fe211938d0bc3a08aaef2692e8a157f2645d92"
   },
   "docker": {
    "name": "Ansel-0.0.0+5444.gb3fe211938-docker.tar.zst",
