@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-11-30T17:20:05Z",
+ "generated": "2026-11-30T17:32:24Z",
  "channel": "nightly",
  "repo": "aurelienpierreeng/ansel",
  "download_page": "https://ansel.photos/en/download/",
@@ -39,18 +39,18 @@
    "commit": "b3fe211938d0bc3a08aaef2692e8a157f2645d92"
   },
   "docker": {
-   "name": "Ansel-0.0.0+5444.gb3fe211938-docker.tar.zst",
-   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-11/Ansel-0.0.0%2B5444.gb3fe211938-docker.tar.zst",
-   "size": 1133119004,
-   "uploaded": "2026-11-28T14:44:17Z",
+   "name": "Ansel-0.0.0+5445.g07d60d0a53-docker.tar.zst",
+   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-11/Ansel-0.0.0%2B5445.g07d60d0a53-docker.tar.zst",
+   "size": 1133226734,
+   "uploaded": "2026-11-30T17:31:57Z",
    "release": "nightly-2026-11",
-   "version": "0.0.0+5444.gb3fe211938",
-   "commit_short": "b3fe211938",
-   "sha256": "0052c21b2d6876c652772ab0652e21a233660eb9e9fe42d8bcb4aa0b1057f504",
+   "version": "0.0.0+5445.g07d60d0a53",
+   "commit_short": "07d60d0a53",
+   "sha256": "858ced71778209d20357d21327a480e0600f4a53975f54121d562a062bcdbbc9",
    "image": "aurelienpierre/ansel",
-   "pull": "aurelienpierre/ansel:0.0.0-5444.gb3fe211938",
-   "digest": "sha256:c00e0f9ddb12ce8cc8d2259b828579193f4243da1a5bae9707149bf6a8130134",
-   "commit": "b3fe211938d0bc3a08aaef2692e8a157f2645d92"
+   "pull": "aurelienpierre/ansel:0.0.0-5445.g07d60d0a53",
+   "digest": "sha256:aebafeb34c17feeb39b82caa25666b29b596c12fc63b44b9979173ca3bbde1ba",
+   "commit": "07d60d0a534e142229d5fb95f8f14b11e73d369e"
   },
   "exe": {
    "name": "ansel-0.0.0+5445.g07d60d0a53-win64.exe",
