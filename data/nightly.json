@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-11-30T19:47:03Z",
+ "generated": "2026-11-30T20:41:54Z",
  "channel": "nightly",
  "repo": "aurelienpierreeng/ansel",
  "download_page": "https://ansel.photos/en/download/",
@@ -28,15 +28,15 @@
    "commit": "b3fe211938d0bc3a08aaef2692e8a157f2645d92"
   },
   "dmg-i386": {
-   "name": "Ansel-0.0.0+5444.gb3fe211938-i386.dmg",
-   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-11/Ansel-0.0.0%2B5444.gb3fe211938-i386.dmg",
-   "size": 150162092,
-   "uploaded": "2026-11-28T18:05:36Z",
+   "name": "Ansel-0.0.0+5445.g07d60d0a53-i386.dmg",
+   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-11/Ansel-0.0.0%2B5445.g07d60d0a53-i386.dmg",
+   "size": 150161561,
+   "uploaded": "2026-11-30T20:41:25Z",
    "release": "nightly-2026-11",
-   "version": "0.0.0+5444.gb3fe211938",
-   "commit_short": "b3fe211938",
-   "sha256": "b034eed2e8e23b1fa7999a2b3a280955ff6a3f0d39e62925e0081fb291986d10",
-   "commit": "b3fe211938d0bc3a08aaef2692e8a157f2645d92"
+   "version": "0.0.0+5445.g07d60d0a53",
+   "commit_short": "07d60d0a53",
+   "sha256": "b5251dee793f84bf6c3cb525666af158f5181f873c2fff373e65f15e5d1c814d",
+   "commit": "07d60d0a534e142229d5fb95f8f14b11e73d369e"
   },
   "docker": {
    "name": "Ansel-0.0.0+5445.g07d60d0a53-docker.tar.zst",
