@@ -84,6 +84,11 @@ jobs:
           #--baseURL "${{ steps.pages.outputs.base_url }}/"
         run: |
           hugo --minify --baseURL https://ansel.photos
+          # Ansel's in-app update check fetches https://ansel.photos/nightly.json (its
+          # updates/manifest_url default). The nightly CI pushes that file to data/, where
+          # Hugo reads it for the download buttons but never publishes it, so the URL
+          # answered 404. Served as is: Ansel parses exactly what nightly-manifest wrote.
+          cp data/nightly.json public/nightly.json
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v2
