@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-05T14:51:16Z",
+ "generated": "2026-12-05T15:58:52Z",
  "channel": "nightly",
  "repo": "aurelienpierreeng/ansel",
  "download_page": "https://ansel.photos/en/download/",
@@ -64,15 +64,15 @@
    "commit": "1bc3f2f8c703967f09789a5be4e81e2b860c092e"
   },
   "flatpak": {
-   "name": "Ansel-0.0.0+5456.g1bc3f2f8c7-x86_64.flatpak",
-   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-12/Ansel-0.0.0%2B5456.g1bc3f2f8c7-x86_64.flatpak",
-   "size": 103383856,
-   "uploaded": "2026-12-03T07:51:10Z",
+   "name": "Ansel-0.0.0+5457.g04f6198220-x86_64.flatpak",
+   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-12/Ansel-0.0.0%2B5457.g04f6198220-x86_64.flatpak",
+   "size": 104895128,
+   "uploaded": "2026-12-05T15:58:21Z",
    "release": "nightly-2026-12",
-   "version": "0.0.0+5456.g1bc3f2f8c7",
-   "commit_short": "1bc3f2f8c7",
-   "sha256": "34100be36390d7f120f415a4aa939d807e4aec828279484a7efa5dbd4df4ba8e",
-   "commit": "1bc3f2f8c703967f09789a5be4e81e2b860c092e"
+   "version": "0.0.0+5457.g04f6198220",
+   "commit_short": "04f6198220",
+   "sha256": "26546f4dc2c287ed84f82be012bcec39df310f8bcea7a07af1d04ae75d75a953",
+   "commit": "04f6198220423b7bd5894db74ecfb822a052d756"
   }
  }
 }
