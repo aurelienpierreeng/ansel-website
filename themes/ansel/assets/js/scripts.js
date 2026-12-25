@@ -41,245 +41,152 @@ function force_show() {
 }
 
 // Move footnotes to the side margin if screen is wide enough
-function y_overlap(A, B) {
-  // does A overlap B vertically ?
-  return !((A.top > B.bottom && A.bottom > B.bottom) || // A is fully contained below B
-           (A.top < B.top && A.bottom < B.top));        // A is fully contained above B
-}
+const SIDENOTE_OBSTACLES = 'h2, img, figure, blockquote.floating-quote, div.annotation, div.footnotes, div.highlight, .full-width, .mermaid, div.meta';
 
-class particle {
-  // Define each possibly-overlapping element as a particle having
-  // a weight, a surface and a center.
-  constructor(elem, unmovable, scrollTop, scrollLeft, clientTop, clientLeft) {
-    this.width = elem.offsetWidth;
-    this.height = elem.offsetHeight;
+function create_sidenotes(content_body, footnotes) {
+  // Duplicate each footnote next to the paragraph that refers to it
+  const notes = [];
+  const container_right = content_body.getBoundingClientRect().right;
 
-    var box = elem.getBoundingClientRect();
-    var body = document.body;
-    var docEl = document.documentElement;
-
-    this.top  = box.top + scrollTop - clientTop;
-    this.bottom = this.top + this.height;
-
-    this.left = box.left + scrollLeft - clientLeft;
-    this.right = this.top + this.width;
-
-    this.x = this.left + this.width / 2.;
-    this.y = this.top + this.height / 2.;
-
-    this.weight = (unmovable) ? Infinity : this.width * this.height;
-    this.unmovable = unmovable;
-
-    this.elem = elem;
-  }
-}
-
-
-function position_sidenotes()
-{
-  let startTime = performance.now();
-
-  // Global scrolling coordinates in page
-  var body = document.body;
-  var docEl = document.documentElement;
-  var scrollTop = window.scrollY || docEl.scrollTop || body.scrollTop;
-  var scrollLeft = window.scrollX || docEl.scrollLeft || body.scrollLeft;
-  var clientTop = docEl.clientTop || body.clientTop || 0;
-  var clientLeft = docEl.clientLeft || body.clientLeft || 0;
-
-  var content_body = document.querySelector('#content-body');
-  if (!content_body) return;
-
-  // Get only the main page footnotes in case we have footnotes also in slides or figures
-  var footnotes_div = document.querySelector('#content-body section > div.footnotes') || document.querySelector('#content-body > div.footnotes');
-  if (!footnotes_div) return;
-  var footnotes = footnotes_div.querySelectorAll('li');
-  if (!footnotes) return;
-
-  const container = new particle(content_body, true,
-  scrollTop, scrollLeft, clientTop, clientLeft)
-
-  // Size of a relative em
-  var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  var vertical_margin = 1.5 * rem;
-
-  // Create the marginnotes nodes by duplicating footnotes nodes
-  for (i = 0; i < footnotes.length; i++) {
-    var content = footnotes[i];
-    var new_node = document.createElement("span");
-    new_node.innerHTML = content.innerHTML;
-    new_node.role = content.role;
-    new_node.id = content.id.replace(/^f/, "s"); // rename fn to sn to keep ids unique
-    new_node.classList.add("sidenote");
-
-    var backref = content.querySelector('a.footnote-backref');
-    var backref_target = backref.getAttribute("href");
+  for (const footnote of footnotes) {
+    const backref = footnote.querySelector('a.footnote-backref');
+    if (!backref) continue;
 
     // Can't use querySelector("#fn:1") because #fn:1 has an invalid :
     // so we need to pass fn:1 to getElementById instead.
-    var backref_id = backref_target.replace(/^\#/, '');
-    var ref = document.getElementById(backref_id);
-    var number = backref_target.replace(/^\#fnref:/, '');
-    new_node.innerHTML = "<span class='sidenote-number'>" + number + ".</span>" + new_node.innerHTML;
+    const backref_id = backref.getAttribute("href").replace(/^\#/, '');
+    const ref = document.getElementById(backref_id);
+    if (!ref) continue;
 
-    var paragraph = ref.parentNode;
+    const paragraph = ref.closest('p, li, dd, td, blockquote') || ref.parentNode;
+    const max_width = container_right - paragraph.getBoundingClientRect().right;
+
+    // Insert the sidenote only if we have enough space
+    if (max_width <= 149) continue;
+
+    const elem = document.createElement("span");
+    const number = backref_id.replace(/^fnref:/, '');
+    elem.innerHTML = "<span class='sidenote-number'>" + number + ".</span>" + footnote.innerHTML;
+    elem.id = footnote.id.replace(/^f/, "s"); // rename fn to sn to keep ids unique
+    elem.classList.add("sidenote");
+    elem.style.width = max_width + "px";
+    elem.style.left = paragraph.offsetWidth + "px";
     paragraph.style.position = "relative";
+    paragraph.append(elem);
 
-    var left = paragraph.offsetLeft + paragraph.offsetWidth;
-    var max_width = content_body.offsetLeft + content_body.offsetWidth - left;
-
-    if (max_width > 149) {
-      // Insert the sidenote only if we have enough space
-      new_node.style.width = max_width + "px";
-      new_node.style.left = paragraph.offsetWidth + "px";
-      paragraph.append(new_node);
-      new_node.style.top = ref.offsetTop + "px";
-    }
+    notes.push({ elem: elem, ref: ref, paragraph: paragraph });
   }
 
-  // Manage sizes and overlapping of notes
-  var sidenotes = content_body.querySelectorAll('span.sidenote, h2, img, figure, blockquote.floating-quote, div.annotation, div.footnotes, div.highlight, .full-width, .mermaid, div.meta');
-  var particles = [];
-  for (i = 0; i < sidenotes.length; i++) {
-    particles.push(new particle(sidenotes[i], (sidenotes[i].tagName != "SPAN"),
-      scrollTop, scrollLeft, clientTop, clientLeft));
-    // console.log(sidenotes[i]);
-  }
-
-  // Build the matrix of vertical overlapping and the vector of unmovable items
-  // Note : each element overlaps over itself.
-  var matrix = [];
-  for (i = 0; i < particles.length; i++) {
-    matrix[i] = [];
-    // Note to non-JS-devs : `+` on boolean vars casts them to int (ugly idiom)
-    for (j = 0; j < particles.length; j++) {
-      matrix[i][j] = + y_overlap(particles[i], particles[j]);
-    }
-  }
-
-  // console.log(matrix);
-
-  // Split the page into sub-problems for each set of overlapping footnotes :
-  // Each row of the matrix is a sub-problem.
-  for (i = 0; i < particles.length; i++) {
-    // Find the indices of the overlapping elements if any
-    var indices = [];
-    for (j = 0; j < particles.length; j++)
-      if (matrix[i][j] == 1)
-        indices.push(j);
-
-    if (indices.length > 1) {
-      // We have overlapping.
-
-      // Find the fences, aka the closest previous and next unmovable elements
-      // Defaults to container bounding box if no fence is found.
-      // We assume here that fences are distributed across the current element.
-      // If they are not, we are screwed, but the logic of checking overlapping
-      // between current element and every other element seems to prevent that case.
-      var previous_bound = -1;
-      for (k = indices[0]; k >= 0; k--)
-        if (particles[k].unmovable) {
-          previous_bound = k;
-          break;
-        }
-
-      var next_bound = -1;
-      for (k = indices[indices.length - 1]; k < particles.length; k++)
-        if (particles[k].unmovable) {
-          next_bound = k;
-          break;
-        }
-
-      // console.log("bounds", previous_bound, next_bound);
-
-      // Get the min/max vertical coordinates, linked to the fences
-      var y_min = (previous_bound > -1 ) ? particles[previous_bound].bottom : container.top;
-      var y_max = (next_bound > - 1) ? particles[next_bound].top : container.bottom;
-
-      // console.log("coord", y_min, y_max);
-
-      // Check that we have at least enough vertical space to fit all elements back-to-back
-      // in-between fences
-      var total_height = 2 * vertical_margin;
-      for (k = previous_bound + 1; k < next_bound; k++)
-        total_height += particles[k].height + rem;
-      total_height -= rem;
-
-      // console.log("total height", total_height);
-
-      if (total_height > y_max - y_min) {
-        // we simply can't fit all footnotes between fences. Hide them all then.
-        for (k = previous_bound + 1; k < next_bound; k++) {
-          if (!particles[k].unmovable)
-            particles[k].elem.style.display = "none";
-        }
-      }
-      else {
-        // We can fit all footnotes there, at least between fences.
-        // Now, check if we can fit them between first overlapping elem and the next fence.
-        // That keeps the first footnote on the floating line of its reference.
-        // Works only if the first overlapping element is not a fence
-        var cumulative_height = y_min;
-
-        if (total_height <= y_max - particles[previous_bound + 1].top && previous_bound != indices[0])
-          cumulative_height = particles[previous_bound + 1].top;
-        else {
-          // If the first overlapping element is a fence, give it some extra vertical margin
-          cumulative_height += vertical_margin;
-        }
-
-        // Now, reposition every element between bounds. Even the non-overlapping ones to be safe.
-        // TODO: reposition only overlapping elements and check if the new position overlap
-        // previously-good elements sitting between bounds.
-        for (k = previous_bound + 1; k < next_bound; k++) {
-          if (particles[k].unmovable) continue;
-
-          var current_particle = particles[k].elem;
-
-          // Get the global position of the parent in the page
-          var parent = current_particle.parentNode;
-          var box = parent.getBoundingClientRect();
-          const parent_top = box.top + scrollTop - clientTop;
-
-          // Assign the new position to the element and update data
-          var new_top = cumulative_height - parent_top;
-          current_particle.style.top = new_top + "px";
-          particles[k].top = cumulative_height;
-          particles[k].bottom = particles[k].top + particles[k].height;
-
-          // Update the cumulative height
-          cumulative_height += particles[k].height + rem;
-
-          // Update the overlapping matrix for this column for the next rows.
-          // No need to solve it again.
-          for (j = k; j < particles.length; j++)
-            matrix[j][k] = 0;
-        }
-      }
-    }
-  }
-
-  let endTime = performance.now();
-  let timeElapsed = endTime - startTime;
-  console.log("The footnote code took " + timeElapsed + ' milliseconds');
+  return notes;
 }
 
-function remove_sidenotes() {
-  var sidenotes = document.querySelectorAll('span.sidenote');
-  if (sidenotes.length == 0) return;
+function fit_sidenotes(notes, y_min, y_max, gap) {
+  // Give each note the closest position to its reference that overlaps neither the other notes
+  // nor the bounds. Notes need to be sorted. Return false if there is not enough space.
+  let limit = y_min;
+  for (const note of notes) {
+    note.top = Math.max(note.ref_top, limit);
+    limit = note.top + note.height + gap;
+  }
 
-  for (i = 0; i < sidenotes.length; i++) {
-    sidenotes[i].parentNode.removeChild(sidenotes[i]);
+  limit = y_max;
+  for (const note of notes.slice().reverse()) {
+    note.top = Math.min(note.top, limit - note.height);
+    limit = note.top - gap;
+  }
+
+  return notes.length == 0 || notes[0].top >= y_min;
+}
+
+function position_sidenotes()
+{
+  document.querySelectorAll('span.sidenote').forEach((element) => element.remove());
+
+  const content_body = document.querySelector('#content-body');
+  if (!content_body) return;
+
+  // Get only the main page footnotes in case we have footnotes also in slides or figures
+  const footnotes_div = document.querySelector('#content-body section > div.footnotes') || document.querySelector('#content-body > div.footnotes');
+  if (!footnotes_div) return;
+
+  const notes = create_sidenotes(content_body, footnotes_div.querySelectorAll('li'));
+  if (notes.length == 0) return;
+
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const gap = rem;
+  const max_shift = 10 * rem; // about 6 lines of text
+
+  for (const note of notes) {
+    const box = note.elem.getBoundingClientRect();
+    note.left = box.left;
+    note.height = box.height;
+    note.ref_top = note.ref.getBoundingClientRect().top;
+    note.paragraph_top = note.paragraph.getBoundingClientRect().top;
+  }
+  notes.sort((a, b) => a.ref_top - b.ref_top);
+
+  // Only the elements that reach into the margin are obstacles
+  const margin_left = Math.min(...notes.map((note) => note.left));
+  const obstacles = Array.from(content_body.querySelectorAll(SIDENOTE_OBSTACLES))
+    .filter((element) => !element.closest('.sidenote'))
+    .map((element) => element.getBoundingClientRect())
+    .filter((box) => box.height > 0 && box.right > margin_left);
+
+  // Group the notes by the free space between two obstacles where their reference is
+  const container = content_body.getBoundingClientRect();
+  const spaces = new Map();
+  for (const note of notes) {
+    let y_min = container.top;
+    let y_max = container.bottom;
+    for (const box of obstacles) {
+      if (box.top > note.ref_top) y_max = Math.min(y_max, box.top - gap);
+      else y_min = Math.max(y_min, box.bottom + gap);
+    }
+
+    const key = y_min + ":" + y_max;
+    if (!spaces.has(key)) spaces.set(key, { y_min: y_min, y_max: y_max, notes: [] });
+    spaces.get(key).notes.push(note);
+  }
+
+  for (const space of spaces.values()) {
+    let remaining = space.notes;
+
+    while (remaining.length > 0) {
+      let excluded = null;
+
+      if (!fit_sidenotes(remaining, space.y_min, space.y_max, gap))
+        // Too many notes for this space: give up on the tallest
+        excluded = remaining.reduce((a, b) => (b.height > a.height) ? b : a);
+      else {
+        // A note is of no use far from its reference: give up on the most displaced
+        const shift = (note) => Math.abs(note.top - note.ref_top);
+        const farthest = remaining.reduce((a, b) => (shift(b) > shift(a)) ? b : a);
+        if (shift(farthest) > max_shift) excluded = farthest;
+      }
+
+      if (!excluded) break;
+
+      // The reader still has this note at the bottom of the page
+      excluded.elem.style.display = "none";
+      remaining = remaining.filter((note) => note !== excluded);
+    }
+
+    for (const note of remaining)
+      note.elem.style.top = (note.top - note.paragraph_top) + "px";
   }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  position_sidenotes();
-});
+  const content_body = document.querySelector('#content-body');
+  if (!content_body) return;
 
-window.addEventListener('resize', () => {
-  remove_sidenotes();
-  position_sidenotes();
+  // Fonts, images, diagrams and charts move the text when they load, and so does resizing the window.
+  // Sidenotes have an absolute position, so they don't change the size of the content.
+  let pending = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(position_sidenotes);
+  }).observe(content_body);
 });
 
 /* Progress bar for posts */
