@@ -1,20 +1,20 @@
 {
  "schema": 1,
- "generated": "2026-12-25T12:33:07Z",
+ "generated": "2026-12-25T12:33:42Z",
  "channel": "nightly",
  "repo": "aurelienpierreeng/ansel",
  "download_page": "https://ansel.photos/en/download/",
  "formats": {
   "appimage": {
-   "name": "Ansel-0.0.0+5487.g837360bec8-x86_64.AppImage",
-   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-12/Ansel-0.0.0%2B5487.g837360bec8-x86_64.AppImage",
+   "name": "Ansel-0.0.0+5488.gc958cdf1db-x86_64.AppImage",
+   "url": "https://github.com/aurelienpierreeng/ansel/releases/download/nightly-2026-12/Ansel-0.0.0%2B5488.gc958cdf1db-x86_64.AppImage",
    "size": 265681400,
-   "uploaded": "2026-12-24T12:45:50Z",
+   "uploaded": "2026-12-25T12:33:13Z",
    "release": "nightly-2026-12",
-   "version": "0.0.0+5487.g837360bec8",
-   "commit_short": "837360bec8",
-   "sha256": "34d27336e01d450c81972d30a899475609abfd3aba9e227c9594f21e6350ad6a",
-   "commit": "837360bec88a7e9ae903277d773d013d3777c48d"
+   "version": "0.0.0+5488.gc958cdf1db",
+   "commit_short": "c958cdf1db",
+   "sha256": "39a61a6b3b4ba499ccae125640b0bed0a8781354b290f030252cf6f2af48a2cc",
+   "commit": "c958cdf1dba6a6607952ab81671265fa2a58d51b"
   },
   "dmg-arm64": {
    "name": "Ansel-0.0.0+5469.ge5bb4969fd-arm64.dmg",
