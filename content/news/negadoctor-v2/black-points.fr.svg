@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -26 480 416" width="576" height="499" font-family="Segoe UI, Noto Sans, Helvetica, Arial, sans-serif" font-size="13" fill="#212529" text-anchor="middle">
+<title>Les trois points noirs : la balance des blancs les écarte et garde leur moyenne, le point noir les déplace ensemble, et l'ordre n'a pas d'importance</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#212529"/></marker></defs>
+<rect y="-26" width="480" height="416" fill="#fff"/>
+<text x="98" y="14" font-weight="bold">a) Au départ</text>
+<text x="36" y="52.5" text-anchor="end" fill="#52514e">rouge</text><path d="M42 48H154" stroke="#c3c2b7" stroke-width="2"/>
+<text x="36" y="72.5" text-anchor="end" fill="#52514e">vert</text><path d="M42 68H154" stroke="#c3c2b7" stroke-width="2"/>
+<text x="36" y="92.5" text-anchor="end" fill="#52514e">bleu</text><path d="M42 88H154" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M78.0 38V98" stroke="#212529" stroke-width="1.5" stroke-dasharray="3 3"/><text x="78.0" y="33" font-size="11.5">niveau 0,00</text>
+<circle cx="78.0" cy="48" r="6" fill="#e34948" stroke="#fff" stroke-width="2"/><text x="196" y="52.5" text-anchor="end">0,00</text>
+<circle cx="78.0" cy="68" r="6" fill="#008300" stroke="#fff" stroke-width="2"/><text x="196" y="72.5" text-anchor="end">0,00</text>
+<circle cx="78.0" cy="88" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="196" y="92.5" text-anchor="end">0,00</text>
+<linearGradient id="g00"><stop offset="0.0000" stop-color="#291512"/><stop offset="0.0417" stop-color="#311814"/><stop offset="0.0833" stop-color="#3a1b16"/><stop offset="0.1250" stop-color="#462019"/><stop offset="0.1667" stop-color="#53261d"/><stop offset="0.2083" stop-color="#612d22"/><stop offset="0.2500" stop-color="#713628"/><stop offset="0.2917" stop-color="#814030"/><stop offset="0.3333" stop-color="#924c39"/><stop offset="0.3750" stop-color="#a35a44"/><stop offset="0.4167" stop-color="#b36951"/><stop offset="0.4583" stop-color="#c2795f"/><stop offset="0.5000" stop-color="#cf8a6f"/><stop offset="0.5417" stop-color="#da9b7f"/><stop offset="0.5833" stop-color="#e4ab90"/><stop offset="0.6250" stop-color="#ebbba1"/><stop offset="0.6667" stop-color="#f1c9b1"/><stop offset="0.7083" stop-color="#f6d5c0"/><stop offset="0.7500" stop-color="#f9e0cd"/><stop offset="0.7917" stop-color="#fbe8d9"/><stop offset="0.8333" stop-color="#fdefe3"/><stop offset="0.8750" stop-color="#fef4eb"/><stop offset="0.9167" stop-color="#fef7f1"/><stop offset="0.9583" stop-color="#fffaf5"/><stop offset="1.0000" stop-color="#fffcf8"/></linearGradient><rect x="42" y="108" width="153" height="34" fill="url(#g00)" stroke="#c3c2b7"/><path d="M130.3 142v5" stroke="#6c757d"/>
+<text x="42.0" y="158" font-size="11.5" text-anchor="start" fill="#52514e">noir</text>
+<text x="130.3" y="158" font-size="11.5" text-anchor="middle" fill="#52514e">gris</text>
+<text x="195.0" y="158" font-size="11.5" text-anchor="end" fill="#52514e">blanc</text>
+<text x="382" y="14" font-weight="bold">b) Couleur juste, niveau faux</text>
+<text x="320" y="52.5" text-anchor="end" fill="#52514e">rouge</text><path d="M326 48H438" stroke="#c3c2b7" stroke-width="2"/>
+<text x="320" y="72.5" text-anchor="end" fill="#52514e">vert</text><path d="M326 68H438" stroke="#c3c2b7" stroke-width="2"/>
+<text x="320" y="92.5" text-anchor="end" fill="#52514e">bleu</text><path d="M326 88H438" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M362.0 38V98" stroke="#212529" stroke-width="1.5" stroke-dasharray="3 3"/><text x="362.0" y="33" font-size="11.5">niveau 0,00</text>
+<circle cx="390.5" cy="48" r="6" fill="#e34948" stroke="#fff" stroke-width="2"/><text x="480" y="52.5" text-anchor="end">0,15</text>
+<circle cx="354.4" cy="68" r="6" fill="#008300" stroke="#fff" stroke-width="2"/><text x="480" y="72.5" text-anchor="end">−0,04</text>
+<circle cx="341.1" cy="88" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="480" y="92.5" text-anchor="end">−0,11</text>
+<linearGradient id="g01"><stop offset="0.0000" stop-color="#171818"/><stop offset="0.0417" stop-color="#1b1b1c"/><stop offset="0.0833" stop-color="#1f2020"/><stop offset="0.1250" stop-color="#252525"/><stop offset="0.1667" stop-color="#2c2c2d"/><stop offset="0.2083" stop-color="#353535"/><stop offset="0.2500" stop-color="#3f3f3f"/><stop offset="0.2917" stop-color="#4b4b4b"/><stop offset="0.3333" stop-color="#595959"/><stop offset="0.3750" stop-color="#686868"/><stop offset="0.4167" stop-color="#787878"/><stop offset="0.4583" stop-color="#898989"/><stop offset="0.5000" stop-color="#9a9a9a"/><stop offset="0.5417" stop-color="#aaaaaa"/><stop offset="0.5833" stop-color="#bababa"/><stop offset="0.6250" stop-color="#c8c8c8"/><stop offset="0.6667" stop-color="#d4d4d4"/><stop offset="0.7083" stop-color="#dfdfdf"/><stop offset="0.7500" stop-color="#e8e8e8"/><stop offset="0.7917" stop-color="#eeeeee"/><stop offset="0.8333" stop-color="#f3f3f3"/><stop offset="0.8750" stop-color="#f7f7f7"/><stop offset="0.9167" stop-color="#fafafa"/><stop offset="0.9583" stop-color="#fcfcfc"/><stop offset="1.0000" stop-color="#fdfdfd"/></linearGradient><rect x="326" y="108" width="153" height="34" fill="url(#g01)" stroke="#c3c2b7"/><path d="M414.3 142v5" stroke="#6c757d"/>
+<text x="326.0" y="158" font-size="11.5" text-anchor="start" fill="#52514e">noir</text>
+<text x="414.3" y="158" font-size="11.5" text-anchor="middle" fill="#52514e">gris</text>
+<text x="479.0" y="158" font-size="11.5" text-anchor="end" fill="#52514e">blanc</text>
+<text x="98" y="238" font-weight="bold">c) Niveau juste, couleur fausse</text>
+<text x="36" y="276.5" text-anchor="end" fill="#52514e">rouge</text><path d="M42 272H154" stroke="#c3c2b7" stroke-width="2"/>
+<text x="36" y="296.5" text-anchor="end" fill="#52514e">vert</text><path d="M42 292H154" stroke="#c3c2b7" stroke-width="2"/>
+<text x="36" y="316.5" text-anchor="end" fill="#52514e">bleu</text><path d="M42 312H154" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M110.3 262V322" stroke="#212529" stroke-width="1.5" stroke-dasharray="3 3"/><text x="110.3" y="257" font-size="11.5">niveau 0,17</text>
+<circle cx="110.3" cy="272" r="6" fill="#e34948" stroke="#fff" stroke-width="2"/><text x="196" y="276.5" text-anchor="end">0,17</text>
+<circle cx="110.3" cy="292" r="6" fill="#008300" stroke="#fff" stroke-width="2"/><text x="196" y="296.5" text-anchor="end">0,17</text>
+<circle cx="110.3" cy="312" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="196" y="316.5" text-anchor="end">0,17</text>
+<linearGradient id="g10"><stop offset="0.0000" stop-color="#160f0e"/><stop offset="0.0417" stop-color="#19100e"/><stop offset="0.0833" stop-color="#1d110f"/><stop offset="0.1250" stop-color="#221210"/><stop offset="0.1667" stop-color="#291511"/><stop offset="0.2083" stop-color="#311713"/><stop offset="0.2500" stop-color="#3a1b15"/><stop offset="0.2917" stop-color="#462019"/><stop offset="0.3333" stop-color="#52261c"/><stop offset="0.3750" stop-color="#612d22"/><stop offset="0.4167" stop-color="#713628"/><stop offset="0.4583" stop-color="#814030"/><stop offset="0.5000" stop-color="#924c39"/><stop offset="0.5417" stop-color="#a35a44"/><stop offset="0.5833" stop-color="#b36951"/><stop offset="0.6250" stop-color="#c2795f"/><stop offset="0.6667" stop-color="#cf8a6e"/><stop offset="0.7083" stop-color="#da9b7f"/><stop offset="0.7500" stop-color="#e4ab90"/><stop offset="0.7917" stop-color="#ebbba0"/><stop offset="0.8333" stop-color="#f1c9b1"/><stop offset="0.8750" stop-color="#f6d5c0"/><stop offset="0.9167" stop-color="#f9dfcd"/><stop offset="0.9583" stop-color="#fbe8d9"/><stop offset="1.0000" stop-color="#fdefe3"/></linearGradient><rect x="42" y="332" width="153" height="34" fill="url(#g10)" stroke="#c3c2b7"/><path d="M130.3 366v5" stroke="#6c757d"/>
+<text x="42.0" y="382" font-size="11.5" text-anchor="start" fill="#52514e">noir</text>
+<text x="130.3" y="382" font-size="11.5" text-anchor="middle" fill="#52514e">gris</text>
+<text x="195.0" y="382" font-size="11.5" text-anchor="end" fill="#52514e">blanc</text>
+<text x="382" y="238" font-weight="bold">d) Les deux justes</text>
+<text x="320" y="276.5" text-anchor="end" fill="#52514e">rouge</text><path d="M326 272H438" stroke="#c3c2b7" stroke-width="2"/>
+<text x="320" y="296.5" text-anchor="end" fill="#52514e">vert</text><path d="M326 292H438" stroke="#c3c2b7" stroke-width="2"/>
+<text x="320" y="316.5" text-anchor="end" fill="#52514e">bleu</text><path d="M326 312H438" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M394.3 262V322" stroke="#212529" stroke-width="1.5" stroke-dasharray="3 3"/><text x="394.3" y="257" font-size="11.5">niveau 0,17</text>
+<circle cx="422.8" cy="272" r="6" fill="#e34948" stroke="#fff" stroke-width="2"/><text x="480" y="276.5" text-anchor="end">0,32</text>
+<circle cx="386.7" cy="292" r="6" fill="#008300" stroke="#fff" stroke-width="2"/><text x="480" y="296.5" text-anchor="end">0,13</text>
+<circle cx="373.4" cy="312" r="6" fill="#2a78d6" stroke="#fff" stroke-width="2"/><text x="480" y="316.5" text-anchor="end">0,06</text>
+<linearGradient id="g11"><stop offset="0.0000" stop-color="#101010"/><stop offset="0.0417" stop-color="#111111"/><stop offset="0.0833" stop-color="#121212"/><stop offset="0.1250" stop-color="#141415"/><stop offset="0.1667" stop-color="#171717"/><stop offset="0.2083" stop-color="#1b1b1b"/><stop offset="0.2500" stop-color="#1f1f1f"/><stop offset="0.2917" stop-color="#252525"/><stop offset="0.3333" stop-color="#2c2c2c"/><stop offset="0.3750" stop-color="#353535"/><stop offset="0.4167" stop-color="#3f3f3f"/><stop offset="0.4583" stop-color="#4b4b4b"/><stop offset="0.5000" stop-color="#595959"/><stop offset="0.5417" stop-color="#686868"/><stop offset="0.5833" stop-color="#787878"/><stop offset="0.6250" stop-color="#898989"/><stop offset="0.6667" stop-color="#9a9a9a"/><stop offset="0.7083" stop-color="#aaaaaa"/><stop offset="0.7500" stop-color="#bababa"/><stop offset="0.7917" stop-color="#c8c8c8"/><stop offset="0.8333" stop-color="#d4d4d4"/><stop offset="0.8750" stop-color="#dfdfdf"/><stop offset="0.9167" stop-color="#e7e7e7"/><stop offset="0.9583" stop-color="#eeeeee"/><stop offset="1.0000" stop-color="#f3f3f3"/></linearGradient><rect x="326" y="332" width="153" height="34" fill="url(#g11)" stroke="#c3c2b7"/><path d="M414.3 366v5" stroke="#6c757d"/>
+<text x="326.0" y="382" font-size="11.5" text-anchor="start" fill="#52514e">noir</text>
+<text x="414.3" y="382" font-size="11.5" text-anchor="middle" fill="#52514e">gris</text>
+<text x="479.0" y="382" font-size="11.5" text-anchor="end" fill="#52514e">blanc</text>
+<path d="M206 68H274" stroke="#212529" stroke-width="1.5" marker-end="url(#a)"/><text x="240" y="44">balance</text><text x="240" y="59">des blancs</text>
+<path d="M206 292H274" stroke="#212529" stroke-width="1.5" marker-end="url(#a)"/><text x="240" y="268">balance</text><text x="240" y="283">des blancs</text>
+<path d="M98 174V214" stroke="#212529" stroke-width="1.5" marker-end="url(#a)"/><text x="107" y="198" text-anchor="start">point noir</text>
+<path d="M382 174V214" stroke="#212529" stroke-width="1.5" marker-end="url(#a)"/><text x="391" y="198" text-anchor="start">point noir</text>
+<text x="240" y="-13" font-size="14" font-weight="bold">9) Balance des blancs et point noir, dans les deux ordres</text>
+</svg>
