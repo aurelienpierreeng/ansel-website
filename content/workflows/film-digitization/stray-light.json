@@ -1,0 +1,235 @@
+{
+ "data": [
+  {
+   "type": "scatter",
+   "mode": "lines+markers",
+   "name": "with a mask",
+   "x": [
+    0.0,
+    0.12,
+    0.26,
+    0.42,
+    0.56,
+    0.73,
+    0.87,
+    1.02,
+    1.16,
+    1.3,
+    1.46,
+    1.6,
+    1.74,
+    1.89,
+    2.03,
+    2.16,
+    2.31,
+    2.46,
+    2.61,
+    2.75,
+    2.91
+   ],
+   "y": [
+    0.0,
+    -0.003,
+    -0.008,
+    -0.009,
+    -0.006,
+    -0.008,
+    -0.004,
+    -0.005,
+    -0.002,
+    0.005,
+    0.002,
+    0.002,
+    0.008,
+    0.004,
+    0.003,
+    0.01,
+    0.005,
+    -0.006,
+    -0.01,
+    -0.02,
+    -0.037
+   ],
+   "line": {
+    "color": "#666666",
+    "width": 2
+   },
+   "marker": {
+    "color": "#666666",
+    "size": 8,
+    "symbol": "circle",
+    "line": {
+     "color": "#ffffff",
+     "width": 1
+    }
+   },
+   "hovertemplate": "%{x:.2f} D above the first step<br>error: %{y:+.2f} D<extra>with a mask</extra>",
+   "cliponaxis": false
+  },
+  {
+   "type": "scatter",
+   "mode": "lines+markers",
+   "name": "without a mask",
+   "x": [
+    0.0,
+    0.12,
+    0.26,
+    0.42,
+    0.56,
+    0.73,
+    0.87,
+    1.02,
+    1.16,
+    1.3,
+    1.46,
+    1.6,
+    1.74,
+    1.89,
+    2.03,
+    2.16,
+    2.31,
+    2.46,
+    2.61,
+    2.75,
+    2.91
+   ],
+   "y": [
+    0.0,
+    -0.001,
+    -0.002,
+    -0.002,
+    0.003,
+    0.001,
+    0.004,
+    0.001,
+    0.004,
+    0.005,
+    -0.002,
+    -0.004,
+    -0.004,
+    -0.014,
+    -0.02,
+    -0.023,
+    -0.04,
+    -0.069,
+    -0.103,
+    -0.143,
+    -0.274
+   ],
+   "line": {
+    "color": "#d9541e",
+    "width": 2
+   },
+   "marker": {
+    "color": "#d9541e",
+    "size": 8,
+    "symbol": "diamond",
+    "line": {
+     "color": "#ffffff",
+     "width": 1
+    }
+   },
+   "hovertemplate": "%{x:.2f} D above the first step<br>error: %{y:+.2f} D<extra>without a mask</extra>",
+   "cliponaxis": false
+  }
+ ],
+ "layout": {
+  "xaxis": {
+   "gridcolor": "#e1e0d9",
+   "linecolor": "#c3c2b7",
+   "showline": true,
+   "title": {
+    "text": "density above the first step (D)"
+   },
+   "range": [
+    0,
+    3.1
+   ],
+   "dtick": 0.5,
+   "zeroline": false
+  },
+  "yaxis": {
+   "gridcolor": "#e1e0d9",
+   "linecolor": "#c3c2b7",
+   "showline": true,
+   "title": {
+    "text": "error (D)"
+   },
+   "range": [
+    -0.32,
+    0.06
+   ],
+   "tickvals": [
+    -0.3,
+    -0.2,
+    -0.1,
+    0
+   ],
+   "zeroline": true,
+   "zerolinecolor": "#898781",
+   "zerolinewidth": 1
+  },
+  "plot_bgcolor": "rgba(0,0,0,0)",
+  "hovermode": "closest",
+  "height": 278,
+  "margin": {
+   "l": 70,
+   "r": 20,
+   "t": 38,
+   "b": 60
+  },
+  "showlegend": false,
+  "annotations": [
+   {
+    "x": 2.45,
+    "y": 0,
+    "text": "with a mask",
+    "showarrow": false,
+    "font": {
+     "color": "#212529"
+    },
+    "yanchor": "bottom",
+    "yshift": 10
+   },
+   {
+    "x": 2.7,
+    "y": -0.17,
+    "text": "without a mask",
+    "showarrow": false,
+    "font": {
+     "color": "#212529"
+    },
+    "xanchor": "right",
+    "xshift": -8
+   },
+   {
+    "x": 2.91,
+    "y": -0.274,
+    "text": "−0.27",
+    "showarrow": false,
+    "font": {
+     "color": "#52514e"
+    },
+    "xanchor": "right",
+    "xshift": -9,
+    "yshift": -7
+   }
+  ],
+  "title": {
+   "text": "<b>11) Error with and without mask</b>",
+   "font": {
+    "color": "#212529",
+    "size": 14
+   },
+   "x": 0.5,
+   "xref": "paper",
+   "xanchor": "center",
+   "y": 1,
+   "yref": "container",
+   "yanchor": "top",
+   "pad": {
+    "t": 3
+   }
+  }
+ }
+}
