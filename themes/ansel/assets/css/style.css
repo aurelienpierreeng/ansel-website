@@ -458,6 +458,12 @@ pre.mermaid img {
   box-sizing: border-box;
 }
 
+/* Alerts span the whole page, sidenotes margin included.
+   Keep them in the text column when there are sidenotes, or they would cover them. */
+#content-body:has(.sidenote) .alert {
+  max-width: var(--reading-width);
+}
+
 /* Definitions */
 dl dd ol,
 dl dd ul {
@@ -884,6 +890,7 @@ a[href^="#fn:"] {
   position: absolute;
   padding-left: 1.5rem;
   text-align: left;
+  overflow-wrap: break-word; /* long links would run out of the page */
 }
 
 .sidenote p {

@@ -43,12 +43,17 @@ function force_show() {
 // Move footnotes to the side margin if screen is wide enough
 const SIDENOTE_OBSTACLES = 'h2, img, figure, blockquote.floating-quote, div.annotation, div.footnotes, div.highlight, .full-width, .mermaid, div.meta';
 
-function create_sidenotes(content_body, footnotes) {
+function create_sidenotes(content_body, footnotes_div) {
   // Duplicate each footnote next to the paragraph that refers to it
   const notes = [];
   const container_right = content_body.getBoundingClientRect().right;
 
-  for (const footnote of footnotes) {
+  // Lists and boxes are not as wide as the paragraphs: start all the notes from the edge of the paragraphs,
+  // to keep them aligned with each other. Only what is clearly wider, like a full-width table, moves its notes.
+  const text = footnotes_div.parentNode.querySelector(':scope > p');
+  const text_right = text ? text.getBoundingClientRect().right : 0;
+
+  for (const footnote of footnotes_div.querySelectorAll('li')) {
     const backref = footnote.querySelector('a.footnote-backref');
     if (!backref) continue;
 
@@ -59,7 +64,9 @@ function create_sidenotes(content_body, footnotes) {
     if (!ref) continue;
 
     const paragraph = ref.closest('p, li, dd, td, blockquote') || ref.parentNode;
-    const max_width = container_right - paragraph.getBoundingClientRect().right;
+    const box = paragraph.getBoundingClientRect();
+    const left = (box.right > text_right + 16) ? box.right : text_right;
+    const max_width = container_right - left;
 
     // Insert the sidenote only if we have enough space
     if (max_width <= 149) continue;
@@ -70,7 +77,7 @@ function create_sidenotes(content_body, footnotes) {
     elem.id = footnote.id.replace(/^f/, "s"); // rename fn to sn to keep ids unique
     elem.classList.add("sidenote");
     elem.style.width = max_width + "px";
-    elem.style.left = paragraph.offsetWidth + "px";
+    elem.style.left = (left - box.left) + "px";
     paragraph.style.position = "relative";
     paragraph.append(elem);
 
@@ -80,9 +87,10 @@ function create_sidenotes(content_body, footnotes) {
   return notes;
 }
 
-function fit_sidenotes(notes, y_min, y_max, gap) {
+function fit_sidenotes(notes, y_min, y_max, gap, max_shift) {
   // Give each note the closest position to its reference that overlaps neither the other notes
-  // nor the bounds. Notes need to be sorted. Return false if there is not enough space.
+  // nor the bounds. A note that would end up too low moves those above it up. Notes need to be sorted.
+  // Return false if there is not enough space to keep them all within max_shift of their reference.
   let limit = y_min;
   for (const note of notes) {
     note.top = Math.max(note.ref_top, limit);
@@ -91,11 +99,11 @@ function fit_sidenotes(notes, y_min, y_max, gap) {
 
   limit = y_max;
   for (const note of notes.slice().reverse()) {
-    note.top = Math.min(note.top, limit - note.height);
+    note.top = Math.min(note.top, limit - note.height, note.ref_top + max_shift);
     limit = note.top - gap;
   }
 
-  return notes.length == 0 || notes[0].top >= y_min;
+  return notes.every((note) => note.top >= Math.max(y_min, note.ref_top - max_shift));
 }
 
 function position_sidenotes()
@@ -109,12 +117,12 @@ function position_sidenotes()
   const footnotes_div = document.querySelector('#content-body section > div.footnotes') || document.querySelector('#content-body > div.footnotes');
   if (!footnotes_div) return;
 
-  const notes = create_sidenotes(content_body, footnotes_div.querySelectorAll('li'));
+  const notes = create_sidenotes(content_body, footnotes_div);
   if (notes.length == 0) return;
 
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   const gap = rem;
-  const max_shift = 10 * rem; // about 6 lines of text
+  const max_shift = 13 * rem; // about 8 lines of text : a note is of no use far from its reference
 
   for (const note of notes) {
     const box = note.elem.getBoundingClientRect();
@@ -125,8 +133,10 @@ function position_sidenotes()
   }
   notes.sort((a, b) => a.ref_top - b.ref_top);
 
-  // Only the elements that reach into the margin are obstacles
-  const margin_left = Math.min(...notes.map((note) => note.left));
+  // Only the elements that reach the text of the notes are obstacles. Without the padding of the notes,
+  // everything barely wider than the text would be an obstacle.
+  const padding = parseFloat(getComputedStyle(notes[0].elem).paddingLeft);
+  const margin_left = Math.min(...notes.map((note) => note.left)) + padding;
   const obstacles = Array.from(content_body.querySelectorAll(SIDENOTE_OBSTACLES))
     .filter((element) => !element.closest('.sidenote'))
     .map((element) => element.getBoundingClientRect())
@@ -149,29 +159,19 @@ function position_sidenotes()
   }
 
   for (const space of spaces.values()) {
-    let remaining = space.notes;
+    // Start with the shortest notes, to show as many as possible, and give up on those that don't fit with them.
+    // The reader still has these at the bottom of the page.
+    let shown = [];
 
-    while (remaining.length > 0) {
-      let excluded = null;
+    for (const note of space.notes.slice().sort((a, b) => a.height - b.height)) {
+      const candidates = space.notes.filter((other) => other === note || shown.includes(other));
 
-      if (!fit_sidenotes(remaining, space.y_min, space.y_max, gap))
-        // Too many notes for this space: give up on the tallest
-        excluded = remaining.reduce((a, b) => (b.height > a.height) ? b : a);
-      else {
-        // A note is of no use far from its reference: give up on the most displaced
-        const shift = (note) => Math.abs(note.top - note.ref_top);
-        const farthest = remaining.reduce((a, b) => (shift(b) > shift(a)) ? b : a);
-        if (shift(farthest) > max_shift) excluded = farthest;
-      }
-
-      if (!excluded) break;
-
-      // The reader still has this note at the bottom of the page
-      excluded.elem.style.display = "none";
-      remaining = remaining.filter((note) => note !== excluded);
+      if (fit_sidenotes(candidates, space.y_min, space.y_max, gap, max_shift)) shown = candidates;
+      else note.elem.style.display = "none";
     }
 
-    for (const note of remaining)
+    fit_sidenotes(shown, space.y_min, space.y_max, gap, max_shift);
+    for (const note of shown)
       note.elem.style.top = (note.top - note.paragraph_top) + "px";
   }
 }
