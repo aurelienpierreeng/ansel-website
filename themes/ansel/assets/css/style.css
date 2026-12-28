@@ -464,6 +464,18 @@ pre.mermaid img {
   max-width: var(--reading-width);
 }
 
+/* Formulas wider than the page: scroll them sideways. Otherwise phones shrink the whole page to fit them.
+   The box takes the margins of the formula, which would add up to those of the paragraphs around. */
+#content-body div.math {
+  margin: 1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#content-body div.math > mjx-container[display="true"] {
+  margin: 0;
+}
+
 /* Charts, see draw_chart() in scripts.js. min-width: 0 lets the box get narrower than the chart drawn in it. */
 .chart-box {
   min-width: 0;
