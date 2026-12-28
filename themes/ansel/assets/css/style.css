@@ -464,6 +464,28 @@ pre.mermaid img {
   max-width: var(--reading-width);
 }
 
+/* Charts, see draw_chart() in scripts.js. min-width: 0 lets the box get narrower than the chart drawn in it. */
+.chart-box {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* On a phone held sideways, a chart fits in the height of the screen, with the browser's bars shown.
+   Those with a min-width have too much in them to be made smaller. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .chart-box:not(.wide) {
+    max-height: calc(100svh - 1rem);
+  }
+}
+
+/* The toolbar covers the title on touch screens, where it never goes away */
+@media (hover: none), (pointer: coarse) {
+  .chart-box .modebar-container {
+    display: none;
+  }
+}
+
 /* Definitions */
 dl dd ol,
 dl dd ul {

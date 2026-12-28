@@ -176,6 +176,64 @@ function position_sidenotes()
   }
 }
 
+// Draw a Plotly chart, and draw it again when its box changes size: window resized, phone turned.
+// min_width keeps the chart that wide on small screens, where the reader scrolls it sideways.
+function draw_chart(chart, json, min_width = 0) {
+  const box = chart.parentNode;
+  const full_height = json.layout.height || 450; // 450 is the default of Plotly
+  const dragmode = json.layout.dragmode || 'zoom';
+  const touch_screen = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  const fit = () => {
+    const width = Math.max(box.clientWidth, min_width);
+
+    // style.css limits the height of the box on phones held sideways. Shrink the whole chart to fit in,
+    // but not below 70 %, or its text gets too small to read: beyond that, make it flatter.
+    const max_height = Math.min(parseFloat(getComputedStyle(box).maxHeight) || full_height, full_height);
+    const scale = Math.max(max_height / full_height, 0.7);
+
+    return {
+      scale: scale,
+      layout: {
+        'width': Math.floor(width / scale),
+        'height': Math.floor(Math.min(max_height / scale, full_height)),
+        'font.size': parseFloat(getComputedStyle(box).fontSize) * 0.85,
+        // Leave the touch gestures to the scrolling of the page, or of the chart when it is wider than its box
+        'dragmode': (touch_screen || width > box.clientWidth) ? false : dragmode,
+      },
+    };
+  };
+
+  const set_size = (size) => {
+    chart.style.width = size.layout.width + 'px';
+    chart.style.height = size.layout.height + 'px';
+    chart.style.transform = (size.scale < 1) ? 'scale(' + size.scale + ')' : '';
+    chart.style.transformOrigin = '0 0';
+    // The page still counts the chart at its full size: give the box the size we see
+    box.style.height = (size.scale < 1) ? Math.ceil(size.layout.height * size.scale) + 'px' : '';
+  };
+
+  let size = fit();
+  set_size(size);
+  json.layout.width = size.layout.width;
+  json.layout.height = size.layout.height;
+  json.layout.font = { size: size.layout['font.size'] };
+  json.layout.dragmode = size.layout.dragmode;
+  Plotly.newPlot(chart, json.data, json.layout, { showLink: false });
+
+  const observer = new ResizeObserver(() => {
+    const new_size = fit();
+    if (box.clientWidth == 0 || JSON.stringify(new_size) == JSON.stringify(size)) return;
+
+    size = new_size;
+    set_size(size);
+    // Send only what changes: with the whole layout, Plotly keeps the width of the first drawing
+    Plotly.relayout(chart, size.layout);
+  });
+  observer.observe(box);
+  observer.observe(box.parentNode);
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   const content_body = document.querySelector('#content-body');
   if (!content_body) return;
