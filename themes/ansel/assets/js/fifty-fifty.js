@@ -208,7 +208,7 @@ function initComparisons(id=false) {
       pos = getCursorPos(e)
       /* Prevent the slider from being positioned outside the image: */
       if (pos < 0) pos = 0;
-      if (pos > width) pos = width;
+      if (pos > slider.offsetWidth) pos = slider.offsetWidth;
       /* Execute a function that will resize the overlay image according to the cursor: */
       slide(pos);
     }
