@@ -108,7 +108,7 @@ function fit_sidenotes(notes, y_min, y_max, gap, max_shift) {
 
 function position_sidenotes()
 {
-  document.querySelectorAll('span.sidenote').forEach((element) => element.remove());
+  document.querySelectorAll('span.sidenote, div.sidenote-space').forEach((element) => element.remove());
 
   const content_body = document.querySelector('#content-body');
   if (!content_body) return;
@@ -123,6 +123,7 @@ function position_sidenotes()
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
   const gap = rem;
   const max_shift = 13 * rem; // about 8 lines of text : a note is of no use far from its reference
+  const max_push = 13 * rem; // largest blank that the notes can leave at the end of a chapter
 
   for (const note of notes) {
     const box = note.elem.getBoundingClientRect();
@@ -139,8 +140,8 @@ function position_sidenotes()
   const margin_left = Math.min(...notes.map((note) => note.left)) + padding;
   const obstacles = Array.from(content_body.querySelectorAll(SIDENOTE_OBSTACLES))
     .filter((element) => !element.closest('.sidenote'))
-    .map((element) => element.getBoundingClientRect())
-    .filter((box) => box.height > 0 && box.right > margin_left);
+    .map((element) => ({ element: element, box: element.getBoundingClientRect() }))
+    .filter(({ box }) => box.height > 0 && box.right > margin_left);
 
   // Group the notes by the free space between two obstacles where their reference is
   const container = content_body.getBoundingClientRect();
@@ -148,17 +149,25 @@ function position_sidenotes()
   for (const note of notes) {
     let y_min = container.top;
     let y_max = container.bottom;
-    for (const box of obstacles) {
-      if (box.top > note.ref_top) y_max = Math.min(y_max, box.top - gap);
-      else y_min = Math.max(y_min, box.bottom + gap);
+    let next = null;
+    for (const { element, box } of obstacles) {
+      if (box.top <= note.ref_top) y_min = Math.max(y_min, box.bottom + gap);
+      else if (box.top - gap < y_max) {
+        y_max = box.top - gap;
+        next = element;
+      }
     }
 
     const key = y_min + ":" + y_max;
-    if (!spaces.has(key)) spaces.set(key, { y_min: y_min, y_max: y_max, notes: [] });
+    if (!spaces.has(key)) spaces.set(key, { y_min: y_min, y_max: y_max, next: next, notes: [] });
     spaces.get(key).notes.push(note);
   }
 
   for (const space of spaces.values()) {
+    // The title of the next chapter can go down to leave the last notes at the height of their reference
+    const chapter = (space.next && space.next.matches('h2')) ? space.next : null;
+    const y_max = space.y_max + (chapter ? max_push : 0);
+
     // Start with the shortest notes, to show as many as possible, and give up on those that don't fit with them.
     // The reader still has these at the bottom of the page.
     let shown = [];
@@ -166,13 +175,22 @@ function position_sidenotes()
     for (const note of space.notes.slice().sort((a, b) => a.height - b.height)) {
       const candidates = space.notes.filter((other) => other === note || shown.includes(other));
 
-      if (fit_sidenotes(candidates, space.y_min, space.y_max, gap, max_shift)) shown = candidates;
+      if (fit_sidenotes(candidates, space.y_min, y_max, gap, max_shift)) shown = candidates;
       else note.elem.style.display = "none";
     }
 
-    fit_sidenotes(shown, space.y_min, space.y_max, gap, max_shift);
+    fit_sidenotes(shown, space.y_min, y_max, gap, max_shift);
     for (const note of shown)
       note.elem.style.top = (note.top - note.paragraph_top) + "px";
+
+    const push = Math.max(...shown.map((note) => note.top + note.height)) - space.y_max;
+    if (chapter && push > 0) {
+      // Links to a chapter lead to its section: add the space before it, to keep the title at the top of the screen
+      const elem = document.createElement("div");
+      elem.classList.add("sidenote-space");
+      elem.style.height = push + "px";
+      (chapter.closest('section') || chapter).before(elem);
+    }
   }
 }
 
